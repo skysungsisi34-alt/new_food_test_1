@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>칼로리 체크</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1 class="app-title">
+                    <i class="fas fa-fire"></i>
+                    칼로리 체크
+                </h1>
+                <div class="user-info">
+                    <span class="user-name">안녕하세요! 👋</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="app-main">
+            <!-- Calendar Section -->
+            <section class="calendar-section">
+                <div class="section-header">
+                    <h2>달력</h2>
+                    <div class="month-nav">
+                        <button class="nav-btn" id="prevMonth">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <span class="current-month" id="currentMonth">2024년 9월</span>
+                        <button class="nav-btn" id="nextMonth">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="calendar-container">
+                    <div class="calendar-grid" id="calendarGrid">
+                        <!-- Calendar will be populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Selected Date Info -->
+            <section class="selected-date-section" id="selectedDateSection" style="display: none;">
+                <div class="selected-date-header">
+                    <h3 id="selectedDateTitle">2024년 9월 27일</h3>
+                    <div class="daily-progress">
+                        <div class="progress-circle" id="dailyProgressCircle">
+                            <div class="progress-text">
+                                <span class="progress-value" id="dailyProgressValue">0</span>
+                                <span class="progress-label">kcal</span>
+                            </div>
+                        </div>
+                        <div class="progress-info">
+                            <span class="goal-text">목표: <span id="dailyGoal">2000</span>kcal</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Meal Selection -->
+                <div class="meal-selection">
+                    <h4>식사 선택</h4>
+                    <div class="meal-buttons">
+                        <button class="meal-btn active" data-meal="breakfast">
+                            <i class="fas fa-sun"></i>
+                            <span>아침</span>
+                        </button>
+                        <button class="meal-btn" data-meal="lunch">
+                            <i class="fas fa-sun"></i>
+                            <span>점심</span>
+                        </button>
+                        <button class="meal-btn" data-meal="dinner">
+                            <i class="fas fa-moon"></i>
+                            <span>저녁</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Photo Upload -->
+                <div class="photo-upload-section">
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-content">
+                            <i class="fas fa-camera-retro"></i>
+                            <h4>음식 사진 업로드</h4>
+                            <p>사진을 드래그하거나 클릭하여 업로드하세요</p>
+                            <input type="file" id="imageInput" accept="image/*" hidden>
+                        </div>
+                    </div>
+                    <button class="analyze-btn" id="analyzeBtn" disabled>
+                        <i class="fas fa-magic"></i>
+                        AI 분석하기
+                    </button>
+                </div>
+            </section>
+
+            <!-- Analysis Results -->
+            <section class="analysis-results" id="analysisResults" style="display: none;">
+                <div class="results-header">
+                    <h3>분석 결과</h3>
+                    <button class="close-btn" id="closeResults">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="results-content">
+                    <!-- Results will be populated here -->
+                </div>
+            </section>
+
+            <!-- Daily Meals Summary -->
+            <section class="daily-meals" id="dailyMeals">
+                <h3>오늘의 식사</h3>
+                <div class="meals-list">
+                    <!-- Meals will be populated here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="loading-spinner">
+                <i class="fas fa-spinner fa-spin"></i>
+            </div>
+            <h3>AI 분석 중...</h3>
+            <p>잠시만 기다려주세요</p>
+        </div>
+    </div>
+
+    <!-- Success Notification -->
+    <div class="notification" id="notification">
+        <div class="notification-content">
+            <i class="fas fa-check-circle"></i>
+            <span class="notification-text">식사가 추가되었습니다!</span>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.min.js') }}"></script>
+</body>
+</html>
